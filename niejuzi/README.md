@@ -1,15 +1,16 @@
-# 捏橘子 · NIE JUZI
+# 捏橘子 · NIE JUZI · V1.2
 
-**公开试玩：** https://kaseyleung.github.io/cv/niejuzi/
+**公开试玩：** https://kaseyleung.github.io/cv/niejuzi/  
+**主站：** https://kaseyleung.github.io/niejuzi/
 
-90 秒体感反应小游戏：捏住橘子，避开榴莲。
+60 秒抓橘子小游戏：抓住橘子，避开榴莲。
 
-**在线试玩：** https://kaseyleung.github.io/cv/niejuzi/
+- 16 套橘子大王 / 榴莲大王技能服装，共享积分钱包
+- 27 项成就，结算新成就卡、成就页与一键领取
+- 经典榜 / 吉祥物榜：初始披风与技能服装分别排行
+- 摄像头握拳 / 屏幕点击；本机存档，无云端排行榜
 
-- 鼠标 / 触控：按下即捏合
-- 摄像头模式：双手拇指与食指捏合（需授权；画面只在本地处理）
-- 本机排行榜：前 20 名，保存在浏览器 localStorage
+`index.html` 是单文件构建，图片、字体、代码、音频全部内嵌。
 
-单文件游戏页面：`index.html`（图片、字体与代码全部内嵌）。
-
-设计与素材来自《捏橘子》项目文档及参考图；字体 Fusion Pixel 12px (SIL OFL 1.1)；音效由 Web Audio 实时合成。
+玩法、服装技能、成就与部署说明见主仓库：  
+https://github.com/kaseyleung/niejuzi
