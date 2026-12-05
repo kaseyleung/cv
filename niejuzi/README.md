@@ -1,4 +1,4 @@
-# 捏橘子 · NIE JUZI · V1.6
+# 捏橘子 · NIE JUZI · V1.6.1
 
 **公开试玩：** https://kaseyleung.github.io/cv/niejuzi/  
 **主站：** https://kaseyleung.github.io/niejuzi/
