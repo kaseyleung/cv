@@ -1,3 +1,5 @@
+> 小游戏《捏橘子》已移至独立 Pages：https://kaseyleung.github.io/niejuzi/
+
 # Kasey 梁幸琪 · Interactive CV
 
 交互式个人简历站。纯静态 HTML / CSS / JS，无需构建步骤。
