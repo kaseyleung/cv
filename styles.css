@@ -1320,3 +1320,20 @@ nav a:hover, nav a.is-current { background: color-mix(in srgb, var(--color-accen
 }
 .cap-feature.model-failed model-viewer { opacity: .12; }
 
+
+.timeline .detail-item { display: block; }
+.timeline .detail-item + .detail-item { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--color-line); }
+.timeline .detail-item strong { display: block; margin-bottom: 5px; font: 800 16px/1.5 var(--font-body); color: var(--color-ink); }
+.timeline .detail-link { display: inline-block; margin-top: 8px; color: var(--color-accent); font: 700 12px/1.4 var(--font-body); border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); }
+.timeline .detail-link:hover { color: var(--color-ink); border-color: currentColor; }
+
+
+.timeline article.is-open .plus { transform: none; }
+.timeline article.is-open .plus:hover { transform: rotate(90deg) scale(1.05); }
+
+
+.timeline .detail > .detail-link { display: block; width: fit-content; margin-top: 10px; }
+
+
+.timeline .detail-summary strong { color: var(--color-accent); }
+
