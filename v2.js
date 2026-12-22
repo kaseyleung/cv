@@ -118,6 +118,7 @@
     var modalVideo = modal.querySelector('video');
     var openButtons = document.querySelectorAll('[data-video-open]');
     var openModal = function () {
+      document.querySelectorAll('[data-voice-audio]').forEach(function (node) { node.pause(); });
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('modal-open');
@@ -227,3 +228,121 @@
     button.addEventListener('click', function () { window.print(); });
   });
 })();
+
+/* ---------- hero studio: shutter -> photo, mic -> voice ---------- */
+(function () {
+  var studio = document.querySelector('[data-studio]');
+  if (!studio) return;
+  var shutter = studio.querySelector('[data-shutter]');
+  var mic = studio.querySelector('[data-mic]');
+  var audio = studio.querySelector('[data-voice-audio]');
+  var photo = studio.querySelector('[data-photo]');
+  var viewer = studio.querySelector('model-viewer');
+  var flashTimer;
+  var audioCtx;
+
+  function shutterSound() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var len = Math.floor(audioCtx.sampleRate * 0.09);
+      var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < len; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      var hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 1600;
+      var g1 = audioCtx.createGain();
+      g1.gain.setValueAtTime(0.32, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      src.connect(hp).connect(g1).connect(audioCtx.destination);
+      src.start(now);
+
+      var osc = audioCtx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(70, now + 0.06);
+      var g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.16, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(g2).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+
+      var osc2 = audioCtx.createOscillator();
+      osc2.type = 'square';
+      osc2.frequency.setValueAtTime(140, now + 0.09);
+      osc2.frequency.exponentialRampToValueAtTime(60, now + 0.16);
+      var g3 = audioCtx.createGain();
+      g3.gain.setValueAtTime(0.1, now + 0.09);
+      g3.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      osc2.connect(g3).connect(audioCtx.destination);
+      osc2.start(now + 0.09);
+      osc2.stop(now + 0.18);
+    } catch (error) {}
+  }
+
+  if (shutter) {
+    shutter.addEventListener('click', function () {
+      var voice = document.querySelector('[data-voice-audio]');
+      if (voice && !voice.paused) voice.pause();
+      shutterSound();
+      studio.classList.remove('is-flashing');
+      void studio.offsetWidth;
+      studio.classList.add('is-flashing');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { studio.classList.remove('is-flashing'); }, 450);
+      studio.classList.remove('has-photo');
+      setTimeout(function () {
+        studio.classList.add('has-photo');
+        if (photo) {
+          photo.classList.remove('is-fresh');
+          void photo.offsetWidth;
+          photo.classList.add('is-fresh');
+        }
+      }, 180);
+    });
+  }
+
+  var closePhoto = studio.querySelector('[data-photo-close]');
+  if (closePhoto) {
+    closePhoto.addEventListener('click', function (event) {
+      event.stopPropagation();
+      studio.classList.remove('has-photo');
+    });
+  }
+
+  if (mic && audio) {
+    mic.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.currentTime = 0;
+        var played = audio.play();
+        if (played && played.catch) played.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener('play', function () { studio.classList.add('is-speaking'); });
+    audio.addEventListener('pause', function () { studio.classList.remove('is-speaking'); });
+    audio.addEventListener('ended', function () {
+      studio.classList.remove('is-speaking');
+      audio.currentTime = 0;
+    });
+  }
+
+  var fail = function () { studio.classList.add('model-failed'); };
+  if (!viewer || location.protocol === 'file:') {
+    fail();
+  } else {
+    viewer.addEventListener('error', function () { if (!viewer.loaded) fail(); });
+    setTimeout(function () { if (!viewer.loaded) fail(); }, 15000);
+  }
+})();
+
