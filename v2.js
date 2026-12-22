@@ -353,10 +353,14 @@
   var stage = document.querySelector('[data-cover]');
   if (!stage) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var raf = null;
   var flashTimer;
-  var photoTimer;
   var audioCtx;
+  var print = stage.querySelector('[data-cover-print]');
+  var printClose = stage.querySelector('[data-cover-print-close]');
+  var hero = stage.closest('.hero-cover');
+  var cameraButton = stage.querySelector('.cover-camera');
+  var shutterLabel = stage.querySelector('[data-cover-shutter-text]');
+  var shutterArrow = stage.querySelector('[data-cover-shutter-arrow]');
 
   function setVars(x, y) {
     stage.style.setProperty('--cam-x', (x * 26).toFixed(1) + 'px');
@@ -428,27 +432,60 @@
     } catch (error) {}
   }
 
+  function setPrint(open) {
+    stage.classList.toggle('has-print', open);
+    if (hero) hero.classList.toggle('is-printing', open);
+    if (print) {
+      print.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) print.removeAttribute('inert');
+      else print.setAttribute('inert', '');
+    }
+    if (shutterLabel) shutterLabel.textContent = open ? 'Put It Back' : 'Press the Shutter';
+    if (shutterArrow) shutterArrow.textContent = open ? '←' : '→';
+    document.querySelectorAll('[data-cover-shutter]').forEach(function (button) {
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (cameraButton) cameraButton.setAttribute('aria-label', open ? '收回相片' : '按快门，拍一张照片');
+    if (!open && cameraButton && print && print.contains(document.activeElement)) {
+      cameraButton.focus();
+    }
+  }
+
   document.querySelectorAll('[data-cover-shutter]').forEach(function (button) {
     button.addEventListener('click', function (event) {
       event.preventDefault();
+      if (stage.classList.contains('has-print')) {
+        setPrint(false);
+        return;
+      }
       shutterSound();
       stage.classList.remove('is-flashing');
       void stage.offsetWidth;
       stage.classList.add('is-flashing');
       clearTimeout(flashTimer);
       flashTimer = setTimeout(function () { stage.classList.remove('is-flashing'); }, 460);
-      stage.classList.remove('has-photo');
-      clearTimeout(photoTimer);
-      photoTimer = setTimeout(function () { stage.classList.add('has-photo'); }, 180);
+      setPrint(true);
     });
   });
 
-  var closePhoto = stage.querySelector('[data-cover-photo-close]');
-  if (closePhoto) {
-    closePhoto.addEventListener('click', function (event) {
+  if (printClose) {
+    printClose.addEventListener('click', function (event) {
       event.stopPropagation();
-      stage.classList.remove('has-photo');
+      setPrint(false);
     });
   }
+
+  if (print) {
+    print.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setPrint(false); });
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if ((event.key === 'Escape' || event.key === 'Esc') && stage.classList.contains('has-print')) {
+      setPrint(false);
+      if (cameraButton) cameraButton.focus();
+    }
+  });
 })();
 
