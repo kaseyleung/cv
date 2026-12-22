@@ -520,7 +520,7 @@ body.menu-open .mobile-menu{transform:none;visibility:visible}
 }
 @media print{
   body{background:#fff;color:#000}
-  body::after,.site-header,.mobile-menu,.rail,.marquee,.hero-visual,.film-card,.model-stage,.modal,.page-photo,.next-page,.site-footer,.section-cta,.acc-toggle,.tl-toggle,.btn{display:none!important}
+  body::after,.site-header,.mobile-menu,.rail,.marquee,.hero-visual,.film-card,.model-stage,.modal,.page-photo,.next-page,.site-footer,.section-cta,.acc-toggle,.tl-toggle,.btn,.report-video{display:none!important}
   .section,.page-section{padding-block:20px;border-color:#ddd}
   .acc-panel,.tl-panel,.case-panel{grid-template-rows:1fr!important}
   .acc,.tl-item,.case,.edu-card,.cert,.result-card,.contact-card{border-color:#ccc;background:#fff;break-inside:avoid}
@@ -929,3 +929,14 @@ html[lang="en"] .mobile-menu nav a span,
 html[lang="en"] .cover-brand em,
 html[lang="en"] .print-nav a i{display:none}
 
+
+/* ---------- TV report video (Qingxin entry) ---------- */
+.report-video{margin:16px 0 0;max-width:760px}
+.report-video video{display:block;width:100%;height:auto;aspect-ratio:960 / 544;background:#000;border:1px solid var(--line);border-radius:14px}
+.report-video figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-top:10px}
+.report-video-label{font:400 10px/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.report-video-label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
+.report-video figcaption .detail-link{margin-top:0;margin-right:0}
+@media (max-width:640px){
+  .report-video video{border-radius:10px}
+}

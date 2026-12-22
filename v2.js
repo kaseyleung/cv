@@ -98,6 +98,15 @@
         if (!button.hasAttribute('data-label-closed')) button.setAttribute('data-label-closed', text.textContent.trim());
         text.textContent = open ? CV_T('collapse') : button.getAttribute('data-label-closed');
       }
+      if (open) {
+        document.querySelectorAll('video').forEach(function (video) {
+          if (!item.contains(video) && !video.paused) video.pause();
+        });
+      } else {
+        item.querySelectorAll('video').forEach(function (video) {
+          if (!video.paused) video.pause();
+        });
+      }
     });
   });
 
@@ -117,6 +126,11 @@
         scope.querySelectorAll('[data-filter-item]').forEach(function (item) {
           var show = filter === 'all' || item.getAttribute('data-filter-item') === filter;
           item.classList.toggle('is-hidden', !show);
+          if (!show) {
+            item.querySelectorAll('video').forEach(function (video) {
+              if (!video.paused) video.pause();
+            });
+          }
         });
       });
     });

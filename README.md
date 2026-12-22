@@ -20,12 +20,12 @@
 
 **二级页面**
 
-- `work.html` — 9 段工作与项目经历（全部 / 工作 / 项目筛选、点击展开、新闻作品链接）；新增独立游戏《捏橘子 NIE JUZI》条目（2026.11 — 至今，游戏制作 / 创意编程）；页首是 3D 摄影棚——可拖拽旋转原 CV 的 3D 模型，点击蓝色相机弹出拍立得照片，点击麦克风播放 4.4 秒打招呼音频（`assets/hello-kasey.mp3`）
+- `work.html` — 9 段工作与项目经历（全部 / 工作 / 项目筛选、点击展开、新闻作品链接）；新增独立游戏《捏橘子 NIE JUZI》条目（2026.11 — 至今，游戏制作 / 创意编程）；页首是 3D 摄影棚——可拖拽旋转原 CV 的 3D 模型，点击蓝色相机弹出拍立得照片，点击麦克风播放 4.4 秒打招呼音频（`assets/hello-kasey.mp3`）；「清新电视台」条目加入《清新醒狮少年》报道原片（02:59，内嵌播放器 + 直接打开链接，`assets/qingxin-lion-report.mp4`）
 - `projects.html` — 6 个项目案例（可筛选、可展开做法、跳转互动 3D 页面或直接试玩独立游戏《捏橘子 NIE JUZI》）
 - `education.html` — 教育背景、工作成果、证书、10 项奖项
 - `contact.html` — 两个邮箱（一键复制）、地点、状态、语言、15 秒影片
 
-**交互**：鼠标视差封面、相机快门、慢速相纸打印与快门声、麦克风播放语音、移动端全屏菜单、滚动显现、手风琴展开、筛选切换、视频弹层、邮箱复制反馈、打印 / 保存 PDF、页面过渡动画；支持 `prefers-reduced-motion`。
+**交互**：鼠标视差封面、相机快门、慢速相纸打印与快门声、麦克风播放语音、移动端全屏菜单、滚动显现、手风琴展开、筛选切换、视频弹层、邮箱复制反馈、打印 / 保存 PDF、页面过渡动画；视频在时间轴折叠或筛选隐藏时自动暂停；支持 `prefers-reduced-motion`。
 
 **保留**：旧版完整保留在 `index-v1.html`，其样式与脚本（`styles.css` / `script.js`）未改动；旧的研究页面继续从 `projects.html` 链接。
 
@@ -44,6 +44,8 @@
 - **维护**：三语版本是静态文件；以后改文案时，需同步更新简体、`.zh-hant.html` 与 `.en.html` 三份。
 
 **主题与三语预览**：[浅色主题](preview/v2-theme-light.webp) · [语言菜单](preview/v2-lang-menu.webp) · [English](preview/v2-home-en.webp) · [繁體中文](preview/v2-home-hant.webp) · [移动端语言菜单](preview/v2-lang-menu-mobile.webp)
+
+**报道视频**：[清新电视台 · 醒狮少年报道视频](preview/v2-work-report-video.webp) · 直接链接 `assets/qingxin-lion-report.mp4`（960×544 H.264 / AAC，02:59，20 MB，faststart）；封面 `assets/qingxin-lion-report-poster.jpg`。
 
 旧版说明如下，仅供维护 `index-v1.html` 时参考。
 
