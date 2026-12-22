@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Kasey Leung — CV QR card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0b; --paper:#f2eee3; --red:#ff3b2e; --blue:#2e57ff; --yellow:#ffd23f;
+    --gray:#6d675b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:1500px}
+  body{background:var(--paper);color:var(--ink);font-family:Inter,"Helvetica Neue",sans-serif;overflow:hidden;position:relative}
+  body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .page{position:relative;z-index:1;height:100%;padding:54px 64px 52px;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:22px}
+  .brand{display:flex;align-items:center;gap:18px}
+  .mark{width:62px;height:62px;border-radius:16px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;font-size:42px;line-height:1;padding-bottom:4px}
+  .name{font-size:28px;font-weight:800;letter-spacing:.015em;line-height:1}
+  .cn{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:700;color:var(--gray);margin-left:2px;letter-spacing:.12em}
+  .folio{font:400 19px/1.3 "Space Mono",monospace;letter-spacing:.08em;text-align:right}
+  .folio b{display:block;font-weight:700;letter-spacing:.02em}
+  .folio span{display:block;color:var(--gray);font-size:15px;margin-top:4px}
+  .hero{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding-top:30px}
+  .hero h1{font-family:Anton,Impact,"Avenir Next Condensed",sans-serif;font-size:200px;line-height:.84;letter-spacing:.005em;text-transform:uppercase}
+  .hero h1 em{display:inline-block;font-style:normal;background:var(--red);padding:0 20px 8px 14px;margin-left:-8px;transform:rotate(-1.5deg);transform-origin:left center}
+  .stamp{width:235px;min-height:175px;border:2px solid var(--ink);border-radius:20px;padding:20px 22px;margin-top:14px;transform:rotate(2.4deg);display:flex;flex-direction:column;justify-content:space-between;background:var(--yellow);box-shadow:8px 9px 0 var(--blue);color:var(--ink)}
+  .stamp .st-top{font:700 16px/1.2 "Space Mono",monospace;letter-spacing:.09em;display:flex;align-items:center;gap:9px}
+  .stamp .st-top::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+  .stamp .st-main{font-size:25px;font-weight:800;line-height:1.08;letter-spacing:.02em}
+  .stamp .st-small{font:400 13px/1.45 "Space Mono",monospace;letter-spacing:.01em}
+  .qr-zone{margin-top:auto;display:flex;gap:30px;align-items:flex-end}
+  .qr-frame{flex:0 0 760px;width:760px;height:760px;background:#fff;border:4px solid var(--ink);border-radius:26px;padding:12px;box-shadow:14px 16px 0 var(--red)}
+  .qr-frame img{display:block;width:100%;height:100%}
+  .qr-side{flex:1;min-width:0;height:760px;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0 4px}
+  .label{font:700 15px/1.4 "Space Mono",monospace;letter-spacing:.1em;color:var(--red)}
+  .big{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1.03;text-transform:uppercase;letter-spacing:.015em;margin-top:12px}
+  .side-rule{height:2px;background:var(--ink);margin:24px 0 18px}
+  .url-label{font:400 14px/1.4 "Space Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--gray)}
+  .url{display:inline-block;margin-top:8px;font:700 18px/1.35 "Space Mono",monospace;letter-spacing:-.01em;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:2px;overflow-wrap:anywhere}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .langs span{font:700 14px/1 "Space Mono",monospace;border:1.5px solid var(--ink);padding:9px 11px;border-radius:999px;letter-spacing:.02em}
+  .langs span:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .arrow{margin-top:auto;font-family:Anton,Impact,sans-serif;font-size:140px;line-height:.72;letter-spacing:-.01em;color:var(--red)}
+  .foot{border-top:2px solid var(--ink);margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;font:400 14px/1.3 "Space Mono",monospace;letter-spacing:.05em;text-transform:uppercase}
+  .foot b{font-weight:700}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <span class="mark">K</span>
+      <span class="name">KASEY LEUNG</span>
+      <span class="cn">梁幸琪</span>
+    </div>
+    <div class="folio"><b>INTERACTIVE CV</b><span>CV / 2026</span></div>
+  </header>
+
+  <section class="hero">
+    <h1>SCAN<br><em>MY CV.</em></h1>
+    <div class="stamp">
+      <span class="st-top">SCAN ME</span>
+      <span class="st-main">OPEN MY<br>INTERACTIVE CV</span>
+      <span class="st-small">HOST · CONTENT CREATOR<br>ART TECH × BUSINESS × MEDIA</span>
+    </div>
+  </section>
+
+  <div class="qr-zone">
+    <div class="qr-frame"><img src="kasey-leung-cv-qr.svg" alt="QR code to Kasey Leung's interactive CV"></div>
+    <div class="qr-side">
+      <div>
+        <span class="label">POINT · SCAN · OPEN</span>
+        <div class="big">One scan.<br>The full<br>story.</div>
+        <div class="side-rule"></div>
+        <span class="url-label">ONLINE CV</span><br>
+        <span class="url">kaseyleung.github.io/cv/</span>
+        <div class="langs"><span>简体</span><span>繁體</span><span>EN</span></div>
+      </div>
+      <div class="arrow">↗</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>KASEY LEUNG</b> · INTERACTIVE CV</span>
+    <span>OPEN TO WORK · 2026</span>
+  </footer>
+</div>
+</body>
+</html>
