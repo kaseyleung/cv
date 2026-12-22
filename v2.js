@@ -346,3 +346,109 @@
   }
 })();
 
+
+
+/* ---------- opening cover: pointer parallax + shutter ---------- */
+(function () {
+  var stage = document.querySelector('[data-cover]');
+  if (!stage) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var raf = null;
+  var flashTimer;
+  var photoTimer;
+  var audioCtx;
+
+  function setVars(x, y) {
+    stage.style.setProperty('--cam-x', (x * 26).toFixed(1) + 'px');
+    stage.style.setProperty('--cam-y', (y * 18).toFixed(1) + 'px');
+    stage.style.setProperty('--cam-rx', (-y * 7).toFixed(2) + 'deg');
+    stage.style.setProperty('--cam-ry', (x * 8).toFixed(2) + 'deg');
+    stage.style.setProperty('--word-x', (-x * 16).toFixed(1) + 'px');
+    stage.style.setProperty('--word-y', (-y * 10).toFixed(1) + 'px');
+    stage.style.setProperty('--sh-x', (x * 10).toFixed(1) + 'px');
+    stage.style.setProperty('--sh-y', (y * 7).toFixed(1) + 'px');
+  }
+
+  stage.addEventListener('pointermove', function (event) {
+    if (reduce.matches || event.pointerType === 'touch') return;
+    var rect = stage.getBoundingClientRect();
+    var x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    var y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    x = Math.max(-1, Math.min(1, x));
+    y = Math.max(-1, Math.min(1, y));
+    setVars(x.toFixed(3), y.toFixed(3));
+  });
+  stage.addEventListener('pointerleave', function () { setVars(0, 0); });
+
+  function shutterSound() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var len = Math.floor(audioCtx.sampleRate * 0.09);
+      var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < len; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      var hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 1600;
+      var g1 = audioCtx.createGain();
+      g1.gain.setValueAtTime(0.34, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      src.connect(hp).connect(g1).connect(audioCtx.destination);
+      src.start(now);
+
+      var osc = audioCtx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(70, now + 0.06);
+      var g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.16, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(g2).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+
+      var osc2 = audioCtx.createOscillator();
+      osc2.type = 'square';
+      osc2.frequency.setValueAtTime(140, now + 0.09);
+      osc2.frequency.exponentialRampToValueAtTime(60, now + 0.16);
+      var g3 = audioCtx.createGain();
+      g3.gain.setValueAtTime(0.1, now + 0.09);
+      g3.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      osc2.connect(g3).connect(audioCtx.destination);
+      osc2.start(now + 0.09);
+      osc2.stop(now + 0.18);
+    } catch (error) {}
+  }
+
+  document.querySelectorAll('[data-cover-shutter]').forEach(function (button) {
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      shutterSound();
+      stage.classList.remove('is-flashing');
+      void stage.offsetWidth;
+      stage.classList.add('is-flashing');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { stage.classList.remove('is-flashing'); }, 460);
+      stage.classList.remove('has-photo');
+      clearTimeout(photoTimer);
+      photoTimer = setTimeout(function () { stage.classList.add('has-photo'); }, 180);
+    });
+  });
+
+  var closePhoto = stage.querySelector('[data-cover-photo-close]');
+  if (closePhoto) {
+    closePhoto.addEventListener('click', function (event) {
+      event.stopPropagation();
+      stage.classList.remove('has-photo');
+    });
+  }
+})();
+

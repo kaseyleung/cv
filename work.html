@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="v2.css">
+<script type="module" src="vendor/model-viewer.min.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -38,10 +39,62 @@
           <p class="page-en">Experience</p>
           <p class="page-intro">从文化艺术现场、政府活动，到商业直播间与电视新闻——八段经历，一条主线：把复杂信息变成可被感知、可被衡量的表达。</p>
         </div>
-        <figure class="page-photo">
-          <img src="assets/stage-photo.webp" alt="Kasey 在活动主持现场" loading="lazy">
-          <figcaption class="ph-tag">On Stage / 活动主持现场</figcaption>
-        </figure>
+        <article class="studio" data-studio aria-label="可交互的 CV 摄影棚">
+        <div class="studio-top">
+          <span class="k">Kasey Leung</span>
+          <span class="cv">CV / 2026</span>
+        </div>
+        <div class="studio-stage">
+          <model-viewer src="tv3d.web.glb" alt="可旋转的 3D 模型：电视与麦克风" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="none" loading="eager" shadow-intensity="0" exposure="1.1"></model-viewer>
+          <img class="studio-fallback" src="assets/stage-photo.webp" alt="Kasey 在活动主持现场">
+          <span class="sticker sticker-red studio-sticker">Open to work</span>
+          <span class="sticker sticker-blue studio-sticker-2">HK$500K+ GMV</span>
+          <span class="studio-hint">Drag to spin · 3D</span>
+          <div class="voice" aria-live="polite"><span>Kasey says</span><p>大家好，我叫 Kasey。</p></div>
+          <figure class="polaroid" data-photo>
+            <img src="assets/hero-portrait.webp" alt="Kasey 梁幸琪">
+            <figcaption><b>Kasey</b><span>梁幸琪 · 2026</span></figcaption>
+            <button type="button" data-photo-close aria-label="收起照片">×</button>
+          </figure>
+          <div class="flash" aria-hidden="true"></div>
+        </div>
+        <div class="studio-bar">
+          <button class="prop prop-camera" type="button" data-shutter aria-label="按下快门，拍一张照片">
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="26" y="38" width="168" height="98" rx="16" fill="#2e57ff"/>
+              <rect x="20" y="50" width="14" height="70" rx="7" fill="#1c3bc9"/>
+              <rect x="52" y="26" width="116" height="26" rx="10" fill="#1c3bc9"/>
+              <rect x="56" y="58" width="108" height="6" rx="3" fill="#0a0a0b" opacity=".18"/>
+              <rect x="150" y="12" width="30" height="14" rx="7" fill="#ff3b2e"/>
+              <circle cx="108" cy="92" r="34" fill="#0a0a0b"/>
+              <circle cx="108" cy="92" r="25" fill="#1b2a6b"/>
+              <circle cx="108" cy="92" r="14" fill="#2e57ff"/>
+              <circle cx="101" cy="84" r="5" fill="#efe6d4" opacity=".65"/>
+              <rect x="40" y="58" width="30" height="20" rx="5" fill="#efe6d4"/>
+              <rect x="44" y="62" width="22" height="12" rx="3" fill="#0a0a0b" opacity=".25"/>
+              <circle cx="172" cy="62" r="7" fill="#ffd23f"/>
+              <text x="44" y="118" font-family="Space Mono, monospace" font-size="9" fill="#efe6d4" letter-spacing="1">CV 2026</text>
+              <rect x="150" y="105" width="34" height="20" rx="10" fill="#efe6d4"/>
+              <text x="160" y="118" font-family="monospace" font-size="8" fill="#0a0a0b">NEW</text>
+            </svg>
+            <span class="prop-label"><b>Press the shutter</b><i>拍一张</i></span>
+          </button>
+          <button class="prop prop-mic" type="button" data-mic aria-label="点麦克风，听 Kasey 说一句">
+            <span class="mic-disc">
+              <svg viewBox="0 0 48 84" aria-hidden="true">
+                <rect x="15" y="4" width="18" height="38" rx="9" fill="#efe6d4"/>
+                <rect x="20" y="9" width="3" height="28" rx="1.5" fill="#0a0a0b" opacity=".18"/>
+                <path d="M10 34v3a14 14 0 0 0 28 0v-3" fill="none" stroke="#efe6d4" stroke-width="3" stroke-linecap="round"/>
+                <rect x="21" y="50" width="6" height="22" rx="3" fill="#efe6d4"/>
+                <rect x="13" y="70" width="22" height="5" rx="2.5" fill="#efe6d4"/>
+              </svg>
+            </span>
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="prop-label"><b>Tap the mic</b><i>听一句</i></span>
+          </button>
+        </div>
+        <audio data-voice-audio src="assets/hello-kasey.mp3" preload="auto"></audio>
+      </article>
       </div>
     </div>
   </section>
