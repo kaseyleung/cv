@@ -2,7 +2,7 @@
 
 # Kasey 梁幸琪 · Interactive CV
 
-交互式个人简历站。纯静态 HTML / CSS / JS，无需构建步骤。
+交互式个人简历站。纯静态 HTML / CSS / JS，无需构建步骤；含深色 / 浅色两套主题与简体中文 / 繁體中文 / English 三语版本。
 
 ## 2026-12 · 全新交互式 CV v2（当前首页）
 
@@ -28,6 +28,22 @@
 **交互**：鼠标视差封面、相机快门、慢速相纸打印与快门声、麦克风播放语音、移动端全屏菜单、滚动显现、手风琴展开、筛选切换、视频弹层、邮箱复制反馈、打印 / 保存 PDF、页面过渡动画；支持 `prefers-reduced-motion`。
 
 **保留**：旧版完整保留在 `index-v1.html`，其样式与脚本（`styles.css` / `script.js`）未改动；旧的研究页面继续从 `projects.html` 链接。
+
+### 浅色模式与三语切换
+
+- **主题按钮**：页眉右侧新增日 / 月图标按钮（`data-theme-toggle`）。深色模式显示「浅色」+ 太阳，点击切到浅色模式后显示「深色」+ 月亮。主题存入 `localStorage['cv-theme']`，在 `<head>` 中用内联脚本提前应用，避免刷新闪烁；切换语言后主题仍然保留。
+- **浅色主题**：`v2.css` 中通过 `html[data-theme="light"]` 重设背景、文字、面板与分隔线变量；摄影棚、贴纸、项目色块、相纸、技能卡等保持原色，浅色下只做局部阴影与提示色调整。
+- **语言按钮**：地球图标 + 当前语言短标签（简 / 繁 / EN）。点击展开三选一菜单：简体中文、繁體中文、English；三个选项使用原生语言名称，固定在菜单顶部，并由 `data-i18n-skip` 保护不被翻译。当前语言在菜单中标红并加圆点。
+- **三语文件**：五个主要页面各有三份静态文件，简体为根文件；繁体为 `*.zh-hant.html`，英文为 `*.en.html`。例如：
+  - 简体：`index.html`、`work.html`、`projects.html`、`education.html`、`contact.html`
+  - 繁體：`index.zh-hant.html`、`work.zh-hant.html` …
+  - English：`index.en.html`、`work.en.html` …
+- **切换逻辑**：`v2.js` 根据 `<html lang>` 判断当前语言，从当前文件路径计算目标文件名，保留查询串与 hash 后跳转；主题状态、菜单状态与无障碍属性（`aria-expanded` / `aria-label`）同步更新，Esc 关闭菜单。
+- **动态文案**：菜单开关、手风琴展开 / 收起、邮箱已复制提示、3D 人像切换、相机快门无障碍标签等由 `v2.js` 的 `CV_T` 字典按语言输出；页面标题、meta 描述、alt / aria-label 与静态文案在生成时完成翻译，繁体版本由简体经 Swift `Simplified-Traditional` 转写。
+- **英文排版**：英文页面用 `html[lang="en"]` 隐藏导航、相纸导航和封面品牌里的重复中文小标；拆分标题的英文译文已处理词间空格。互动研究页面保持原有中文并从三语页面继续链接。
+- **维护**：三语版本是静态文件；以后改文案时，需同步更新简体、`.zh-hant.html` 与 `.en.html` 三份。
+
+**主题与三语预览**：[浅色主题](preview/v2-theme-light.webp) · [语言菜单](preview/v2-lang-menu.webp) · [English](preview/v2-home-en.webp) · [繁體中文](preview/v2-home-hant.webp) · [移动端语言菜单](preview/v2-lang-menu-mobile.webp)
 
 旧版说明如下，仅供维护 `index-v1.html` 时参考。
 

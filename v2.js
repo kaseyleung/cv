@@ -1,4 +1,42 @@
 (function () {
+  var raw = (document.documentElement.lang || 'zh-CN').toLowerCase();
+  var locale = raw.indexOf('en') === 0 ? 'en' : (raw.indexOf('hant') > -1 || raw.indexOf('tw') > -1 || raw.indexOf('hk') > -1) ? 'zh-Hant' : 'zh-CN';
+  var strings = {
+    'zh-CN': {
+      openMenu: '打开菜单', closeMenu: '关闭菜单',
+      expand: '展开', collapse: '收起', copied: '已复制 ✓',
+      viewPhoto: '看主持人照片', back3D: '回到 3D',
+      takePhoto: '按快门，拍一张照片', retractPhoto: '收回相片',
+      light: '浅色', dark: '深色',
+      toLight: '切换到浅色模式', toDark: '切换到深色模式',
+      language: '切换语言', chooseLanguage: '选择语言', short: '简'
+    },
+    'zh-Hant': {
+      openMenu: '打開菜單', closeMenu: '關閉菜單',
+      expand: '展開', collapse: '收起', copied: '已複製 ✓',
+      viewPhoto: '看主持人照片', back3D: '回到 3D',
+      takePhoto: '按快門，拍一張照片', retractPhoto: '收回相片',
+      light: '淺色', dark: '深色',
+      toLight: '切換到淺色模式', toDark: '切換到深色模式',
+      language: '切換語言', chooseLanguage: '選擇語言', short: '繁'
+    },
+    'en': {
+      openMenu: 'Open menu', closeMenu: 'Close menu',
+      expand: 'Expand', collapse: 'Collapse', copied: 'Copied ✓',
+      viewPhoto: 'View host photo', back3D: 'Back to 3D',
+      takePhoto: 'Take a photo', retractPhoto: 'Retract photo',
+      light: 'Light', dark: 'Dark',
+      toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
+      language: 'Change language', chooseLanguage: 'Choose language', short: 'EN'
+    }
+  };
+  window.CV_LOCALE = locale;
+  window.CV_T = function (key) {
+    return (strings[locale] && strings[locale][key]) || (strings['zh-CN'] && strings['zh-CN'][key]) || '';
+  };
+})();
+
+(function () {
   'use strict';
 
   /* header state */
@@ -18,7 +56,7 @@
     var setMenu = function (open) {
       document.body.classList.toggle('menu-open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      menuToggle.setAttribute('aria-label', open ? CV_T('closeMenu') : CV_T('openMenu'));
     };
     menuToggle.addEventListener('click', function () {
       setMenu(!document.body.classList.contains('menu-open'));
@@ -56,7 +94,10 @@
       var open = item.classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
       var text = button.querySelector('.acc-label, .toggle-label');
-      if (text) text.textContent = open ? '收起' : '展开';
+      if (text) {
+        if (!button.hasAttribute('data-label-closed')) button.setAttribute('data-label-closed', text.textContent.trim());
+        text.textContent = open ? CV_T('collapse') : button.getAttribute('data-label-closed');
+      }
     });
   });
 
@@ -152,7 +193,7 @@
       var label = button.querySelector('.copy-label') || button;
       var original = label.textContent;
       var done = function () {
-        label.textContent = '已复制 ✓';
+        label.textContent = CV_T('copied');
         button.classList.add('is-copied');
         setTimeout(function () {
           label.textContent = original;
@@ -187,13 +228,13 @@
     button.addEventListener('click', function () {
       var photo = stage.classList.toggle('show-photo');
       button.setAttribute('aria-pressed', String(photo));
-      if (label) label.textContent = photo ? '回到 3D' : '看主持人照片';
+      if (label) label.textContent = photo ? CV_T('back3D') : CV_T('viewPhoto');
     });
     var viewer = stage.querySelector('model-viewer');
     var forcePhoto = function () {
       stage.classList.add('show-photo');
       button.setAttribute('aria-pressed', 'true');
-      if (label) label.textContent = '回到 3D';
+      if (label) label.textContent = CV_T('back3D');
     };
     if (location.protocol === 'file:' || !viewer) forcePhoto();
     if (viewer) {
@@ -444,8 +485,9 @@
     if (shutterArrow) shutterArrow.textContent = open ? '←' : '→';
     document.querySelectorAll('[data-cover-shutter]').forEach(function (button) {
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      button.setAttribute('aria-label', open ? CV_T('retractPhoto') : CV_T('takePhoto'));
     });
-    if (cameraButton) cameraButton.setAttribute('aria-label', open ? '收回相片' : '按快门，拍一张照片');
+    if (cameraButton) cameraButton.setAttribute('aria-label', open ? CV_T('retractPhoto') : CV_T('takePhoto'));
     if (!open && cameraButton && print && print.contains(document.activeElement)) {
       cameraButton.focus();
     }
@@ -489,3 +531,85 @@
   });
 })();
 
+/* ---------- theme + language controls ---------- */
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.querySelector('[data-theme-toggle]');
+  var langBtn = document.querySelector('[data-lang-toggle]');
+  var langMenu = document.querySelector('[data-lang-menu]');
+  var langWrap = document.querySelector('[data-lang-switch]');
+
+  function syncTheme() {
+    var light = root.getAttribute('data-theme') === 'light';
+    if (themeBtn) {
+      var label = themeBtn.querySelector('[data-theme-label]');
+      if (label) label.textContent = CV_T(light ? 'dark' : 'light');
+      var action = CV_T(light ? 'toDark' : 'toLight');
+      themeBtn.setAttribute('aria-label', action);
+      themeBtn.setAttribute('title', action);
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#f2eee3' : '#0a0a0b');
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var light = root.getAttribute('data-theme') !== 'light';
+      if (light) root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('cv-theme', light ? 'light' : 'dark'); } catch (error) {}
+      syncTheme();
+    });
+    syncTheme();
+  }
+
+  if (langBtn && langMenu) {
+    var langLabel = langBtn.querySelector('[data-lang-label]');
+    if (langLabel) langLabel.textContent = CV_T('short');
+    langBtn.setAttribute('aria-label', CV_T('language'));
+    langBtn.setAttribute('title', CV_T('language'));
+    langMenu.setAttribute('aria-label', CV_T('chooseLanguage'));
+    var locale = window.CV_LOCALE;
+    var options = langMenu.querySelectorAll('[data-lang-option]');
+    options.forEach(function (option) {
+      var same = option.getAttribute('data-lang-option') === locale;
+      option.classList.toggle('is-current', same);
+      if (same) option.setAttribute('aria-current', 'true');
+      else option.removeAttribute('aria-current');
+    });
+    var setOpen = function (open) {
+      langMenu.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+    };
+    langBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setOpen(langMenu.hidden);
+    });
+    options.forEach(function (option) {
+      option.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var targetLocale = option.getAttribute('data-lang-option');
+        if (targetLocale === locale) {
+          setOpen(false);
+          langBtn.focus();
+          return;
+        }
+        var file = location.pathname.split('/').pop() || 'index.html';
+        var base = file.replace(/\.en\.html$/i, '').replace(/\.zh-hant\.html$/i, '').replace(/\.html$/i, '');
+        if (!base) base = 'index';
+        var suffix = targetLocale === 'en' ? '.en.html' : targetLocale === 'zh-Hant' ? '.zh-hant.html' : '.html';
+        var target = location.pathname.replace(/[^/]*$/, base + suffix) + location.search + location.hash;
+        window.location.href = target;
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!langMenu.hidden && langWrap && !langWrap.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !langMenu.hidden) {
+        setOpen(false);
+        langBtn.focus();
+      }
+    });
+  }
+})();
