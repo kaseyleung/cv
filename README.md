@@ -47,7 +47,7 @@
 
 **报道视频**：[清新电视台 · 醒狮少年报道视频](preview/v2-work-report-video.webp) · 直接链接 `assets/qingxin-lion-report.mp4`（960×544 H.264 / AAC，02:59，20 MB，faststart）；封面 `assets/qingxin-lion-report-poster.jpg`。
 
-**CV 二维码**：[纯二维码 PNG](qr/kasey-leung-cv-qr.png) · [矢量 SVG](qr/kasey-leung-cv-qr.svg) · [品牌卡片 PNG](qr/kasey-leung-cv-qr-card.png) · [使用说明](qr/README.md)。二维码指向 `https://kaseyleung.github.io/cv/`，使用 H 级纠错与 4 模块留白。
+**CV 二维码**：[纯二维码 PNG](qr/kasey-leung-cv-qr.png) · [矢量 SVG](qr/kasey-leung-cv-qr.svg) · [品牌卡片 PNG（交互元素版）](qr/kasey-leung-cv-qr-card.png) · [使用说明](qr/README.md)。二维码指向 `https://kaseyleung.github.io/cv/`，使用 H 级纠错与 4 模块留白。卡片用「SCAN & PLAY.」和 Press the Shutter / Tap the Mic / Drag to Spin · 3D / Play the 15″ Film 四项提示，直接展示 CV 的交互玩法。
 
 旧版说明如下，仅供维护 `index-v1.html` 时参考。
 
